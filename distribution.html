@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>遗产分布 - 辽宁工业遗产</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 基础样式 - 与主页相同 */
+        :root {
+            --industrial-blue: #2c3e50;
+            --industrial-gray: #7f8c8d;
+            --industrial-yellow: #f39c12;
+            --light-gray: #ecf0f1;
+            --dark-gray: #34495e;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', 'Segoe UI', sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* 头部样式 */
+        header {
+            background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(44, 62, 80, 0.9)), 
+                        url('images/封面1.jpg') center/cover no-repeat;
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+        
+        .header-content {
+            padding: 2rem 0;
+        }
+        
+        .logo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .logo-icon {
+            font-size: 3rem;
+            margin-right: 15px;
+            color: var(--industrial-yellow);
+        }
+        
+        .logo-text h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .logo-text p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        /* 导航栏 */
+        nav {
+            background-color: var(--dark-gray);
+            padding: 1rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+        }
+        
+        nav li {
+            margin: 0 1.5rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+        
+        nav a:hover, nav a.active {
+            background-color: var(--industrial-yellow);
+            color: var(--industrial-blue);
+        }
+        
+        /* 主要内容区域 */
+        .main-content {
+            padding: 3rem 0;
+            background-color: white;
+            min-height: 60vh;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--industrial-blue);
+            position: relative;
+            padding-bottom: 1rem;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background-color: var(--industrial-yellow);
+        }
+        
+        /* 地图容器 */
+        .map-container {
+            background-color: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+        
+        .map-placeholder {
+            background-color: #bdc3c7;
+            height: 500px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--industrial-blue);
+            font-size: 1.2rem;
+            border-radius: 4px;
+            background-image: url('images/分布.jpg');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .map-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(44, 62, 80, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        /* 遗产列表 */
+        .heritage-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .heritage-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        
+        .heritage-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-image {
+            height: 200px;
+            background-color: #95a5a6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .card-content {
+            padding: 1.5rem;
+        }
+        
+        .card-content h3 {
+            color: var(--industrial-blue);
+            margin-bottom: 0.5rem;
+        }
+        
+        .card-content .location {
+            color: var(--industrial-gray);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .card-content .location i {
+            margin-right: 0.5rem;
+        }
+        
+        .card-content a {
+            display: inline-block;
+            margin-top: 1rem;
+            color: var(--industrial-yellow);
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        
+        .card-content a:hover {
+            color: var(--industrial-blue);
+        }
+        
+        /* 区域筛选 */
+        .filter-section {
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .filter-btn {
+            background-color: var(--light-gray);
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background-color: var(--industrial-yellow);
+            color: var(--industrial-blue);
+        }
+        
+        /* 页脚 */
+        footer {
+            background-color: var(--industrial-blue);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section {
+            flex: 1;
+            margin-right: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--industrial-yellow);
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-section a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: var(--industrial-yellow);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--industrial-yellow);
+            color: var(--industrial-blue);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            color: #bdc3c7;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-wrap: wrap;
+            }
+            
+            nav li {
+                margin: 0.5rem;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+            }
+            
+            .footer-section {
+                margin-right: 0;
+                margin-bottom: 2rem;
+            }
+            
+            .filter-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部区域 -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">🏭</div>
+                    <div class="logo-text">
+                        <h1>辽宁工业遗产</h1>
+                        <p>保护工业记忆 · 启迪未来发展</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 导航栏 -->
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="index.html">首页</a></li>
+                <li><a href="overview.html">遗产概述</a></li>
+                <li><a href="distribution.html" class="active">遗产分布</a></li>
+                <li><a href="history.html">历史沿革</a></li>
+                <li><a href="future.html">未来发展</a></li>
+                <li><a href="protection.html">保护现状</a></li>
+                <li><a href="contact.html">联系我们</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 主要内容区域 -->
+    <main class="main-content">
+        <div class="container">
+            <h2 class="section-title">辽宁工业遗产分布</h2>
+            
+            <div class="map-container">
+                <div class="map-placeholder">
+        
+     
+                </div>
+            </div>
+            
+            <div class="filter-section">
+                <h3>按地区筛选</h3>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">全部</button>
+                    <button class="filter-btn" data-filter="shenyang">沈阳</button>
+                    <button class="filter-btn" data-filter="dalian">大连</button>
+                    <button class="filter-btn" data-filter="anshan">鞍山</button>
+                    <button class="filter-btn" data-filter="fushun">抚顺</button>
+                    <button class="filter-btn" data-filter="benxi">本溪</button>
+                </div>
+            </div>
+            
+            <div class="heritage-list">
+                <div class="heritage-card" data-city="shenyang">
+                    <div class="card-image" style="background-image: url('images/铁西.jpg');">
+                        
+                    </div>
+                    <div class="card-content">
+                        <h3>沈阳铁西工业区</h3>
+                        <div class="location"><i class="fas fa-map-marker-alt"></i> 辽宁省沈阳市铁西区</div>
+                        <p>中国工业的摇篮，见证了新中国工业发展的历程，现已成为工业遗产保护与城市更新相结合的典范。</p>
+                        <a href="overview.html">了解更多 →</a>
+                    </div>
+                </div>
+                
+                <div class="heritage-card" data-city="anshan">
+                    <div class="card-image" style="background-image: url('images/鞍山.jpg');">
+                       
+                    </div>
+                    <div class="card-content">
+                        <h3>鞍山钢铁集团</h3>
+                        <div class="location"><i class="fas fa-map-marker-alt"></i> 辽宁省鞍山市</div>
+                        <p>新中国第一个大型钢铁联合企业，被誉为"中国钢铁工业的摇篮"，拥有丰富的工业遗产资源。</p>
+                        <a href="overview.html">了解更多 →</a>
+                    </div>
+                </div>
+                
+                <div class="heritage-card" data-city="fushun">
+                    <div class="card-image" style="background-image: url('images/抚顺.jpg');">
+       
+                    </div>
+                    <div class="card-content">
+                        <h3>抚顺西露天矿</h3>
+                        <div class="location"><i class="fas fa-map-marker-alt"></i> 辽宁省抚顺市</div>
+                        <p>亚洲最大的露天煤矿，见证了中国煤炭工业的发展历程，现已成为工业旅游的重要景点。</p>
+                        <a href="overview.html">了解更多 →</a>
+                    </div>
+                </div>
+                
+                <div class="heritage-card" data-city="dalian">
+                    <div class="card-image" style="background-image: url('images/大连.jpg');">
+       
+                    </div>
+                    <div class="card-content">
+                        <h3>大连造船厂</h3>
+                        <div class="location"><i class="fas fa-map-marker-alt"></i> 辽宁省大连市</div>
+                        <p>中国船舶工业的重要基地，创造了中国造船史上的多个第一，具有重要的历史价值。</p>
+                        <a href="overview.html">了解更多 →</a>
+                    </div>
+                </div>
+                
+                <div class="heritage-card" data-city="benxi">
+                    <div class="card-image" style="background-image: url('images/本溪.jpg');">
+                      
+                    </div>
+                    <div class="card-content">
+                        <h3>本溪湖煤铁公司</h3>
+                        <div class="location"><i class="fas fa-map-marker-alt"></i> 辽宁省本溪市</div>
+                        <p>中国近代工业的重要发源地之一，拥有百年历史的煤矿和钢铁工业遗址。</p>
+                        <a href="overview.html">了解更多 →</a>
+                    </div>
+                </div>
+                
+                <div class="heritage-card" data-city="shenyang">
+                    <div class="card-image" style="background-image: url('images/沈阳铸造.jpg');">
+                
+                    </div>
+                    <div class="card-content">
+                        <h3>沈阳铸造博物馆</h3>
+                        <div class="location"><i class="fas fa-map-marker-alt"></i> 辽宁省沈阳市铁西区</div>
+                        <p>在原沈阳铸造厂基础上改建的工业博物馆，展示了辽宁铸造工业的发展历程。</p>
+                        <a href="overview.html">了解更多 →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>关于我们</h3>
+                    <p>致力于辽宁工业遗产保护与研究的专业团队，推动工业遗产的保护、研究与利用。</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-weixin"></i></a>
+                        <a href="#"><i class="fab fa-weibo"></i></a>
+                        <a href="#"><i class="fab fa-qq"></i></a>
+                        <a href="#"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>快速链接</h3>
+                    <ul>
+                        <li><a href="index.html">网站首页</a></li>
+                        <li><a href="overview.html">遗产概述</a></li>
+                        <li><a href="distribution.html">遗产分布</a></li>
+                        <li><a href="history.html">历史沿革</a></li>
+                        <li><a href="future.html">未来发展</a></li>
+                        <li><a href="protection.html">保护现状</a></li>
+                        <li><a href="contact.html">联系我们</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>联系我们</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 地址：辽宁省阜新市细河区</li>
+                        <li><i class="fas fa-phone"></i> 电话：012-12345678</li>
+                        <li><i class="fas fa-envelope"></i> 邮箱：shenyanggongye@163.com</li>
+                        <li><i class="fas fa-clock"></i> 工作时间：周一至周五 9:00-17:00</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2023 辽宁工业遗产保护与振兴网站 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 页面切换脚本 -->
+    <script>
+        // 当前页面导航高亮
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            const navLinks = document.querySelectorAll('nav a');
+            
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === currentPage) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+            
+            // 模拟页面加载效果
+            document.querySelector('.main-content').style.opacity = '0';
+            document.querySelector('.main-content').style.transition = 'opacity 0.5s';
+            
+            setTimeout(() => {
+                document.querySelector('.main-content').style.opacity = '1';
+            }, 100);
+            
+            // 筛选功能
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const heritageCards = document.querySelectorAll('.heritage-card');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // 移除所有按钮的active类
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    // 为当前按钮添加active类
+                    this.classList.add('active');
+                    
+                    const filterValue = this.getAttribute('data-filter');
+                    
+                    heritageCards.forEach(card => {
+                        if (filterValue === 'all' || card.getAttribute('data-city') === filterValue) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
